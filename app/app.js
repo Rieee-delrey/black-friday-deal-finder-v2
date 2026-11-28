@@ -7,7 +7,7 @@ import { listPage, detailPage, comparePage, missingPage } from './views.js';
 const app = document.querySelector('#app');
 const state = { q: '', cat: '', store: '', minOff: 0, verdict: '', sort: 'best' };
 
-function render() {
+function render(scroll = true) {
   const hash = location.hash || '#/';
   const parts = hash.slice(2).split('/');
   let html;
@@ -20,7 +20,7 @@ function render() {
     html = cmp ? comparePage(cmp) : missingPage();
   } else html = missingPage();
   app.innerHTML = html;
-  window.scrollTo(0, 0);
+  if (scroll) window.scrollTo(0, 0);
   const form = document.querySelector('#filters');
   if (form) {
     form.addEventListener('input', (event) => {
@@ -28,7 +28,7 @@ function render() {
       if (!field) return;
       state[field] = field === 'minOff' ? Number(event.target.value) : event.target.value;
       const keepFocus = event.target;
-      render();
+      render(false);
       const again = document.querySelector(`[name="${field}"]`);
       if (again && keepFocus.tagName === 'INPUT') { again.focus(); again.setSelectionRange(again.value.length, again.value.length); }
     });
